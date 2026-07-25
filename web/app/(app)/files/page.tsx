@@ -65,7 +65,7 @@ export default async function FilesPage({ searchParams }: FilesPageProps) {
 
   const managedRootIds = new Set(
     managedRoots
-      .map((a) => a.googleRootFolderId)
+      .map((a: { googleRootFolderId: string | null }) => a.googleRootFolderId)
       .filter((id): id is string => Boolean(id)),
   );
 

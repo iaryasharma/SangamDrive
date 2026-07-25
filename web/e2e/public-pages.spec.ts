@@ -3,9 +3,10 @@ import { expect, test } from "@playwright/test";
 test("landing page renders the hero and signup CTA", async ({ page }) => {
   await page.goto("/");
 
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "One Sangam",
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "SangamDrive",
   );
+  await expect(page.getByText("Many free Drives. One Sangam.")).toBeVisible();
 
   const ctas = page.getByRole("link", { name: "Try free" });
   await expect(ctas.first()).toBeVisible();

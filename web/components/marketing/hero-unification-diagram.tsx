@@ -100,7 +100,7 @@ function DriveAccountCard({
       style={{ zIndex: 10 - index }}
     >
       <motion.article
-        className={`group relative rounded-2xl border border-border/80 bg-[var(--sd-hero-art-panel)] p-3 shadow-[0_12px_40px_-18px_rgba(10,10,10,0.28)] ring-1 transition-[transform,box-shadow] duration-300 ease-out motion-safe:hover:scale-[1.03] motion-safe:hover:shadow-[0_18px_44px_-14px_rgba(10,10,10,0.4)] sm:p-3.5 ${account.ring}`}
+        className={`group relative rounded-2xl border border-border bg-[var(--sd-hero-art-panel)] p-3 transition-transform duration-300 ease-out motion-safe:hover:scale-[1.02] sm:p-3.5 ${account.ring}`}
         initial={
           reduceMotion ? false : { opacity: 0, y: 16, x: 0, rotate: 0 }
         }
@@ -160,7 +160,7 @@ function DriveAccountCard({
 function UnifiedDashboardCard({ reduceMotion }: { reduceMotion: boolean }) {
   return (
     <motion.article
-      className="hero-unified-card relative w-full max-w-none rounded-2xl border border-border/80 bg-[var(--sd-hero-art-panel)] p-3.5 shadow-[0_20px_50px_-20px_rgba(10,10,10,0.35)] sm:max-w-[320px] sm:p-4 lg:max-w-[270px]"
+      className="hero-unified-card relative w-full max-w-none rounded-2xl border border-border bg-[var(--sd-hero-art-panel)] p-3.5 sm:max-w-[320px] sm:p-4 lg:max-w-[270px]"
       initial={reduceMotion ? false : { opacity: 0, y: 20, scale: 0.96 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.8, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
@@ -168,9 +168,11 @@ function UnifiedDashboardCard({ reduceMotion }: { reduceMotion: boolean }) {
       <div className="flex items-center justify-between gap-3">
         <div>
           <p className="text-[14px] font-semibold tracking-[-0.02em] text-text-primary">
-            Unified dashboard
+            SangamDrive
           </p>
-          <p className="text-[10px] text-text-muted">All drives · one view</p>
+          <p className="text-[10px] text-text-muted">
+            Unified dashboard · all drives
+          </p>
         </div>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-[#34A853]/30 bg-[#34A853]/10 px-2 py-1 text-[10px] font-semibold text-[#1e7e34]">
           <span className="relative flex h-1.5 w-1.5">
@@ -265,7 +267,7 @@ function ConfluenceNexus({ reduceMotion }: { reduceMotion: boolean }) {
       </div>
 
       {/* Energy core */}
-      <div className="hero-nexus-core relative h-7 w-7 rounded-full bg-gradient-to-br from-[#FF4D8B] via-[#B8A4ED] to-[#E8B94A] shadow-[0_0_24px_rgba(255,77,139,0.55)]">
+      <div className="hero-nexus-core relative h-7 w-7 rounded-full bg-gradient-to-br from-[#FF4D8B] via-[#B8A4ED] to-[#E8B94A] ring-2 ring-white/80">
         <div className="absolute inset-[22%] rounded-full bg-background/90" />
         <div className="hero-nexus-spark absolute inset-[34%] rounded-full bg-gradient-to-br from-[#4285F4] to-[#34A853]" />
       </div>
