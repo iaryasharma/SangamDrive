@@ -86,21 +86,6 @@ SangamDrive connects your Google Drive accounts under a single login. Browse, up
 
 ---
 
-## Launch status
-
-| Goal | Ready? |
-| --- | --- |
-| Open-source / self-host | **Yes** — follow env templates + [`docs/DEPLOY.md`](docs/DEPLOY.md) |
-| Soft invite-only beta | **Yes**, with careful prod OAuth + env isolation |
-| Public “anyone can sign up” marketing | **Not yet** — finish prod checklist in `DEPLOY.md`, Google OAuth verification for sensitive scopes if you offer full Drive by default |
-
-**Notes for operators**
-- Prefer **folder-only** (`drive.file`) for new connects until Google verification is complete; users can upgrade to full Drive later.
-- Rate limits: use **Upstash Redis REST** on Vercel (`UPSTASH_REDIS_*`); without it, limits are in-memory **per serverless instance**. Render upload-service stays in-memory (single process).
-- Never put a Supabase **service role** key in Vercel or Render env for MVP (anon/publishable only).
-
----
-
 ## Repository layout
 
 ```text
