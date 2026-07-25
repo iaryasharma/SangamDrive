@@ -15,6 +15,7 @@
 
 <p align="center">
   <a href="#two-ways-to-use-it">Use it</a> ·
+  <a href="#screenshots">Screenshots</a> ·
   <a href="#features">Features</a> ·
   <a href="#repository-layout">Layout</a> ·
   <a href="#environment-variables">Env vars</a> ·
@@ -38,6 +39,22 @@
 SangamDrive connects your Google Drive accounts under a single login. Browse, upload, preview, and delete from one place while every file byte stays in **your** Drives. We only store metadata and encrypted OAuth tokens.
 
 > **Inspired by [9Drive](https://github.com/zenhosta/9drive).** Independent project, different stack (Next.js + Supabase + streaming upload service), Google Drive–focused. See [Credits](#credits).
+
+---
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/images/landing.png" alt="SangamDrive landing page — Many free Drives. One Sangam." width="900" />
+  <br />
+  <em>Landing — product story and Drive unification diagram</em>
+</p>
+
+<p align="center">
+  <img src="docs/images/dashboard.png" alt="SangamDrive dashboard — storage overview and connected drives" width="900" />
+  <br />
+  <em>Dashboard — combined storage, connected drives, and recent activity</em>
+</p>
 
 ---
 
@@ -96,6 +113,7 @@ SangamDrive/
 ├── .env.example                 ← env template (root)
 ├── .github/                     ← CI + issue templates
 ├── docs/                        ← product & engineering docs
+│   └── images/                  ← README screenshots (landing, dashboard)
 ├── prisma/                      ← shared schema + migrations
 ├── scripts/                     ← tests + seeds
 ├── web/                         ← Next.js app (Vercel)
@@ -374,6 +392,8 @@ Rollback, monitoring, and secrets hygiene: [`docs/DEPLOY.md`](docs/DEPLOY.md).
 | --- | --- |
 | Mark | [`web/public/SangamDrive.png`](web/public/SangamDrive.png) |
 | Wordmark | [`web/public/sangamdrive-wordmark.png`](web/public/sangamdrive-wordmark.png) |
+| Landing screenshot | [`docs/images/landing.png`](docs/images/landing.png) |
+| Dashboard screenshot | [`docs/images/dashboard.png`](docs/images/dashboard.png) |
 
 Forks should not present themselves as the official hosted SangamDrive product. A link back to this repo is appreciated.
 

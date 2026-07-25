@@ -17,7 +17,7 @@ export function LandingHero() {
   const reduceMotion = useReducedMotion() ?? false;
 
   return (
-    <section className="overflow-x-hidden bg-background">
+    <section className="overflow-x-clip bg-background">
       <div className="mx-auto grid max-w-[1280px] gap-10 px-4 py-12 sm:gap-12 sm:px-6 sm:py-16 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-14 lg:py-24">
         <div className="flex flex-col gap-5 sm:gap-6">
           <motion.p
@@ -95,7 +95,7 @@ export function LandingHero() {
           </motion.dl>
         </div>
 
-        <div className="min-w-0 overflow-hidden">
+        <div className="min-w-0 overflow-visible">
           <HeroUnificationDiagram />
         </div>
       </div>

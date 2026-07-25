@@ -12,6 +12,7 @@ Product and engineering docs for SangamDrive live here.
 | [DEPLOY.md](DEPLOY.md) | Production deploy |
 | [MANUAL_TEST_PASS.md](MANUAL_TEST_PASS.md) | Pre-release Drive checklist |
 | [MEMORIES.md](MEMORIES.md) | Decision log / project memory |
+| [images/](images/) | Product screenshots used in the root README |
 
 Start with the root [README](../README.md) for hosted use, self-hosting, and contributing.
 

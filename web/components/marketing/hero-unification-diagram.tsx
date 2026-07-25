@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useSyncExternalStore } from "react";
+import { useRef, useSyncExternalStore, type CSSProperties } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -18,7 +18,6 @@ type AccountCard = {
   statusKind: "connected" | "syncing" | "live";
   accent: string;
   bar: string;
-  ring: string;
 };
 
 const ACCOUNTS: AccountCard[] = [
@@ -31,7 +30,6 @@ const ACCOUNTS: AccountCard[] = [
     statusKind: "connected",
     accent: "#4285F4",
     bar: "from-[#4285F4] to-[#8ab4f8]",
-    ring: "ring-[#4285F4]/25",
   },
   {
     email: "sarah.smith@work.com",
@@ -42,7 +40,6 @@ const ACCOUNTS: AccountCard[] = [
     statusKind: "syncing",
     accent: "#34A853",
     bar: "from-[#34A853] to-[#81c995]",
-    ring: "ring-[#34A853]/25",
   },
   {
     email: "team.project@company.com",
@@ -53,7 +50,6 @@ const ACCOUNTS: AccountCard[] = [
     statusKind: "live",
     accent: "#FBBC04",
     bar: "from-[#FBBC04] to-[#F9AB00]",
-    ring: "ring-[#FBBC04]/30",
   },
 ];
 
@@ -94,13 +90,12 @@ function DriveAccountCard({
   reduceMotion: boolean;
 }) {
   return (
-    // Outer: GSAP float only — never put hover transforms here
-    <div
-      className="hero-drive-card w-full max-w-none sm:max-w-[280px] lg:max-w-[220px]"
-      style={{ zIndex: 10 - index }}
-    >
+    // Outer: GSAP float only — never put hover transforms here.
+    // hover:z-30 keeps this card above neighbors AND the hub column.
+    <div className="hero-drive-card relative z-10 w-full max-w-none hover:z-30 sm:max-w-[280px] lg:max-w-[220px]">
       <motion.article
-        className={`group relative rounded-2xl border border-border bg-[var(--sd-hero-art-panel)] p-3 transition-transform duration-300 ease-out motion-safe:hover:scale-[1.02] sm:p-3.5 ${account.ring}`}
+        className="group relative rounded-2xl border-2 border-border bg-[var(--sd-hero-art-panel)] p-3 transition-[transform,border-color] duration-300 ease-out motion-safe:hover:scale-[1.02] hover:border-[var(--card-accent)] sm:p-3.5"
+        style={{ "--card-accent": account.accent } as CSSProperties}
         initial={
           reduceMotion ? false : { opacity: 0, y: 16, x: 0, rotate: 0 }
         }
@@ -111,11 +106,6 @@ function DriveAccountCard({
           ease: [0.22, 1, 0.36, 1],
         }}
       >
-        <div
-          className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 ring-2 transition-opacity duration-300 group-hover:opacity-100"
-          style={{ boxShadow: `inset 0 0 0 1px ${account.accent}55` }}
-          aria-hidden
-        />
         <div className="relative flex items-start gap-2.5">
           <div
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 ease-out motion-safe:group-hover:scale-105"
@@ -425,7 +415,7 @@ export function HeroUnificationDiagram() {
   return (
     <div
       ref={rootRef}
-      className="relative w-full overflow-x-clip"
+      className="relative isolate w-full overflow-visible"
       role="img"
       aria-label="Three Google Drive accounts converging into one unified dashboard"
     >
@@ -445,9 +435,9 @@ export function HeroUnificationDiagram() {
         aria-hidden
       />
 
-      <div className="relative flex flex-col items-stretch gap-3 lg:grid lg:grid-cols-[minmax(0,220px)_minmax(0,1fr)_minmax(0,270px)] lg:items-center lg:gap-0">
-        {/* Source drives */}
-        <div className="relative z-10 flex flex-col items-stretch gap-2.5 sm:items-center sm:gap-3 lg:items-stretch">
+      <div className="relative flex flex-col items-stretch gap-3 lg:grid lg:grid-cols-[minmax(0,220px)_minmax(0,1fr)_minmax(0,270px)] lg:items-center lg:gap-5">
+        {/* Source drives — above hub so hover borders are never covered */}
+        <div className="relative z-20 flex flex-col items-stretch gap-3.5 overflow-visible p-0.5 sm:items-center sm:gap-4 lg:items-stretch">
           {ACCOUNTS.map((account, index) => (
             <DriveAccountCard
               key={account.email}
@@ -459,7 +449,7 @@ export function HeroUnificationDiagram() {
         </div>
 
         {/* Mobile: compact vertical confluence */}
-        <div className="relative z-0 mx-auto flex h-[140px] w-full max-w-[220px] items-center justify-center lg:hidden">
+        <div className="pointer-events-none relative z-0 mx-auto flex h-[140px] w-full max-w-[220px] items-center justify-center lg:hidden">
           <svg
             className="absolute inset-0 h-full w-full overflow-visible"
             viewBox="0 0 200 160"
@@ -522,8 +512,8 @@ export function HeroUnificationDiagram() {
           </div>
         </div>
 
-        {/* Desktop: horizontal rays + nexus */}
-        <div className="relative z-0 mx-auto hidden h-[360px] w-full items-center justify-center lg:flex lg:max-w-none">
+        {/* Desktop: horizontal rays + nexus — behind cards, never capture clicks */}
+        <div className="pointer-events-none relative z-0 mx-auto hidden h-[360px] w-full items-center justify-center lg:flex lg:max-w-none">
           <svg
             className="absolute inset-0 h-full w-full overflow-visible"
             viewBox="0 0 400 360"
