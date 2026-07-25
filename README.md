@@ -281,7 +281,7 @@ E2E covers flows that need no Google OAuth and no database, so CI runs without s
 | Piece | Platform |
 | --- | --- |
 | `web/` (Next.js) | **Vercel** — Root Directory = `web` |
-| `upload-service/` | **Render** — Blueprint `render.yaml`, Starter plan |
+| `upload-service/` | **Render** — Blueprint `render.yaml`, Free plan (sleeps when idle) |
 | Auth + Postgres | **Supabase** — separate **production** project |
 | Drive OAuth | **Google Cloud** — new Web client for prod URIs |
 | Shared rate limits | **Upstash** REST on Vercel |

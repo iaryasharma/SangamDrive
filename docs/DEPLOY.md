@@ -11,7 +11,7 @@ Dev and production must stay fully isolated: separate Supabase project, Google O
 | Piece | Platform | Notes |
 |---|---|---|
 | Next.js `web/` | **Vercel** | Root Directory = `web` · custom domain below |
-| Express `upload-service/` | **Render** | Blueprint `render.yaml` · Starter plan (not free sleep) |
+| Express `upload-service/` | **Render** | Blueprint `render.yaml` · **Free** plan (sleeps when idle) |
 | Postgres + Auth | **Supabase** | New **production** project only |
 | Drive OAuth | **Google Cloud** | New OAuth Web client for prod redirect URIs |
 | Shared rate limits | **Upstash Redis** | REST on Vercel only (`fancy-duckling-119568`) |
@@ -147,7 +147,7 @@ Move the consent screen out of **Testing** before a real beta — Testing refres
    Or **Web Service** with:
    - **Root Directory:** `upload-service`
    - **Build / start / health:** as in `render.yaml` (`/health`)
-   - **Plan:** Starter (free tier sleeps; first upload will time out)
+   - **Plan:** Free (default in `render.yaml`). Service sleeps after idle; cold start ~30–60s — warm with `/health` or retry the first upload. Switch to Starter in the dashboard when you need always-on.
 2. Set env vars (**Production**):
 
 | Variable | Exact / example value |

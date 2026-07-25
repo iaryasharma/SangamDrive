@@ -1,6 +1,10 @@
 # SangamDrive upload service — Render Blueprint
 # https://render.com/docs/blueprint-spec
 #
+# Free plan sleeps after ~15 min idle — first request after wake can take
+# 30–60s (uploads may fail once; retry after /health is ok). Upgrade to
+# starter when you want always-on.
+#
 # Set production secrets in the Render dashboard (sync: false).
 # CORS_ORIGIN must be the exact browser origin of the Vercel app.
 
@@ -9,9 +13,12 @@ services:
     name: sangamdrive-upload-service
     runtime: node
     rootDir: upload-service
-    plan: starter
+    plan: free
+    # --include=dev is required: NODE_ENV=production makes npm ci skip
+    # devDependencies, but the build needs typescript + @types/*.
     buildCommand: >-
-      cd .. && npm ci && npm ci --prefix upload-service
+      cd .. && npm ci --include=dev
+      && npm ci --include=dev --prefix upload-service
       && npx prisma generate --schema=prisma/schema.prisma
       && cd upload-service && npm run build
     startCommand: npm start

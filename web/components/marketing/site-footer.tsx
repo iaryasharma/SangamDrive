@@ -14,7 +14,8 @@ export function SiteFooter({ showLandingAnchors = false }: SiteFooterProps) {
           <div>
             <SangamBrandLink markSize={36} wordmarkHeight={30} onDark />
             <p className="mt-3 max-w-sm text-[14px] leading-[1.55] text-footer-muted">
-              Many streams. One confluence. Files stay in Google.
+              SangamDrive — many streams, one confluence. Manage multiple
+              Google Drive accounts from one dashboard; files stay in Google.
             </p>
           </div>
           <nav

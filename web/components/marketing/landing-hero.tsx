@@ -38,9 +38,10 @@ export function LandingHero() {
             className="max-w-xl text-[15px] leading-[1.55] text-text-secondary sm:text-[18px]"
             {...fade(0.16, reduceMotion)}
           >
-            Unify the Google accounts you already stack for storage — one total,
-            one file list, one upload flow. We show your Drive data in one place;
-            file bytes never live on our servers — they stay in Google.
+            SangamDrive unifies the Google Drive accounts you already stack for
+            storage — one total, one file list, one upload flow. We show your
+            Drive data in one place; file bytes never live on our servers —
+            they stay in Google.
           </motion.p>
           <motion.div
             className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-3"
