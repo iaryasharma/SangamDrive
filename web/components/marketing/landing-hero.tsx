@@ -30,18 +30,22 @@ export function LandingHero() {
             className="text-display-xl text-balance"
             {...fade(0.08, reduceMotion)}
           >
-            Many free Drives.
-            <br />
-            One Sangam.
+            SangamDrive
           </motion.h1>
+          <motion.p
+            className="text-[22px] leading-[1.25] font-semibold tracking-[-0.03em] text-text-primary sm:text-[28px]"
+            {...fade(0.1, reduceMotion)}
+          >
+            Many free Drives. One Sangam.
+          </motion.p>
           <motion.p
             className="max-w-xl text-[15px] leading-[1.55] text-text-secondary sm:text-[18px]"
             {...fade(0.16, reduceMotion)}
           >
-            SangamDrive unifies the Google Drive accounts you already stack for
-            storage — one total, one file list, one upload flow. We show your
-            Drive data in one place; file bytes never live on our servers —
-            they stay in Google.
+            SangamDrive is an app that unifies multiple Google Drive accounts
+            into one dashboard — view total storage, browse files, upload,
+            preview, and delete from a single place. File bytes never live on
+            our servers; they stay in your Google Drive accounts.
           </motion.p>
           <motion.div
             className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-3"

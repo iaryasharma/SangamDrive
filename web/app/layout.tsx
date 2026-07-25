@@ -34,7 +34,15 @@ const satoshi = localFont({
 export const metadata: Metadata = {
   title: "SangamDrive — Many Drive accounts, one dashboard",
   description:
-    "Unify multiple Google Drive accounts into one place to view storage, upload, preview, and delete — with smart upload routing across accounts.",
+    "SangamDrive unifies multiple Google Drive accounts into one dashboard to view storage, upload, preview, and delete — with smart upload routing. File contents stay in Google Drive.",
+  applicationName: "SangamDrive",
+  openGraph: {
+    title: "SangamDrive",
+    description:
+      "Unify multiple Google Drive accounts into one secure dashboard. Files stay in Google.",
+    type: "website",
+    siteName: "SangamDrive",
+  },
   icons: {
     icon: [
       { url: "/icon-32.png", sizes: "32x32", type: "image/png" },
