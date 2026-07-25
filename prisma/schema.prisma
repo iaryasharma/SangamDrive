@@ -1,0 +1,128 @@
+// Phase 3 finalized models — File → ConnectedAccount → User.
+// File bytes are never stored; tokens are encrypted at rest (see web/lib/crypto.ts).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+generator client_web {
+  provider = "prisma-client-js"
+  output   = "../web/node_modules/.prisma/client"
+}
+
+generator client_upload {
+  provider = "prisma-client-js"
+  output   = "../upload-service/node_modules/.prisma/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ConnectedAccountStatus {
+  healthy
+  reconnect_required
+
+  @@map("connected_account_status")
+}
+
+/// What Drive content SangamDrive indexes and shows in Files.
+enum DriveViewMode {
+  /// Only the app `SangamDrive` folder (9Drive-style gateway).
+  managed
+  /// Full My Drive / Shared metadata view.
+  full
+
+  @@map("drive_view_mode")
+}
+
+/// Mirrors Supabase Auth user id (no password fields here).
+model User {
+  id            String        @id
+  email         String?
+  /// Default managed = safer gateway; user can opt into full Drive view.
+  driveViewMode DriveViewMode @default(managed) @map("drive_view_mode")
+  createdAt     DateTime      @default(now()) @map("created_at")
+  updatedAt     DateTime      @updatedAt @map("updated_at")
+
+  connectedAccounts ConnectedAccount[]
+  virtualFolders    VirtualFolder[]
+
+  @@map("users")
+}
+
+/// Google Drive connection for a SangamDrive user.
+model ConnectedAccount {
+  id                    String                 @id @default(cuid())
+  userId                String                 @map("user_id")
+  googleEmail           String                 @map("google_email")
+  googleAccountId       String?                @map("google_account_id")
+  encryptedAccessToken  String                 @map("encrypted_access_token")
+  encryptedRefreshToken String                 @map("encrypted_refresh_token")
+  accessTokenExpiresAt  DateTime               @map("access_token_expires_at")
+  /// Cached Google Drive folder id for the app root (`SangamDrive`).
+  googleRootFolderId    String?                @map("google_root_folder_id")
+  /// OAuth scope granted for this account: managed = drive.file, full = drive.
+  accessMode            DriveViewMode          @default(managed) @map("access_mode")
+  status                ConnectedAccountStatus @default(healthy)
+  createdAt             DateTime               @default(now()) @map("created_at")
+  updatedAt             DateTime               @updatedAt @map("updated_at")
+
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  files File[]
+
+  @@unique([userId, googleEmail])
+  @@index([userId])
+  @@map("connected_accounts")
+}
+
+/// UI-only folders that span accounts (bytes stay on Google).
+model VirtualFolder {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  name      String
+  parentId  String?  @map("parent_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user     User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parent   VirtualFolder?  @relation("FolderTree", fields: [parentId], references: [id], onDelete: Cascade)
+  children VirtualFolder[] @relation("FolderTree")
+  files    File[]
+
+  @@index([userId])
+  @@index([parentId])
+  @@map("virtual_folders")
+}
+
+/// File metadata only — never the file bytes.
+model File {
+  id                 String   @id @default(cuid())
+  connectedAccountId String   @map("connected_account_id")
+  googleFileId       String   @map("google_file_id")
+  name               String
+  mimeType           String   @map("mime_type")
+  sizeBytes          BigInt   @map("size_bytes")
+  webViewLink        String?  @map("web_view_link")
+  thumbnailUrl       String?  @map("thumbnail_url")
+  /// Google Drive parent folder id (`root` for My Drive root, `shared` for top-level Shared with me).
+  googleParentId     String?  @map("google_parent_id")
+  isFolder           Boolean  @default(false) @map("is_folder")
+  /// True when this Google account owns the item; false means Shared with me.
+  ownedByMe          Boolean  @default(true) @map("owned_by_me")
+  virtualFolderId    String?  @map("virtual_folder_id")
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  connectedAccount ConnectedAccount @relation(fields: [connectedAccountId], references: [id], onDelete: Cascade)
+  virtualFolder    VirtualFolder?   @relation(fields: [virtualFolderId], references: [id], onDelete: SetNull)
+
+  @@unique([connectedAccountId, googleFileId])
+  @@index([connectedAccountId])
+  @@index([virtualFolderId])
+  @@index([googleParentId])
+  @@index([connectedAccountId, googleParentId])
+  @@index([ownedByMe])
+  @@map("files")
+}

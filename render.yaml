@@ -1,0 +1,37 @@
+# SangamDrive upload service — Render Blueprint
+# https://render.com/docs/blueprint-spec
+#
+# Set production secrets in the Render dashboard (sync: false).
+# CORS_ORIGIN must be the exact browser origin of the Vercel app.
+
+services:
+  - type: web
+    name: sangamdrive-upload-service
+    runtime: node
+    rootDir: upload-service
+    plan: starter
+    buildCommand: >-
+      cd .. && npm ci && npm ci --prefix upload-service
+      && npx prisma generate --schema=prisma/schema.prisma
+      && cd upload-service && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: TOKEN_ENCRYPTION_KEY
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false

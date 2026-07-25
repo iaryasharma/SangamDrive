@@ -1,0 +1,157 @@
+/* SangamDrive × Clay reference tokens */
+
+:root {
+  --sd-primary-500: #0a0a0a;
+  --sd-primary-600: #1a1a1a;
+  --sd-primary-700: #000000;
+  --sd-on-primary: #ffffff;
+  /* Fixed contrast helpers — do not flip with theme */
+  --sd-ink-on-light: #0a0a0a;
+  --sd-ink-on-light-muted: #3a3a3a;
+  --sd-on-dark: #ffffff;
+
+  /* Saturated accents — cream canvas stays warm; these carry voltage */
+  --sd-brand-pink: #ff3d7f;
+  --sd-brand-teal: #1a3a3a; /* marketing feature cards (white text) */
+  --sd-brand-lavender: #9b7ef5;
+  --sd-brand-peach: #ff9a5c;
+  --sd-brand-ochre: #f0b429;
+  --sd-brand-mint: #3ec9a7;
+  --sd-brand-coral: #ff5c48;
+
+  /* Cream floor; white cards so accents read clearly */
+  --sd-background: #fffaf0;
+  --sd-surface: #f7f1e4;
+  --sd-surface-card: #ffffff;
+  --sd-surface-strong: #efe8d8;
+  --sd-surface-raised: #ffffff;
+  --sd-border: #e8e0d0;
+
+  --sd-text-primary: #0a0a0a;
+  --sd-text-secondary: #3a3a3a;
+  --sd-text-muted: #6a6a6a;
+  --sd-text-disabled: #9a9a9a;
+
+  --sd-success-500: #16a34a;
+  --sd-warning-500: #d97706;
+  --sd-error-500: #dc2626;
+
+  --sd-primary-50: #faf5e8;
+  --sd-primary-100: #f5f0e0;
+  --sd-secondary-100: #d8f5ec;
+  --sd-secondary-500: #1a3a3a;
+  --sd-secondary-600: #0a1a1a;
+
+  --sd-accent-gradient-start: #ff3d7f;
+  --sd-accent-gradient-end: #f0b429;
+
+  --sd-hero-art-bg: #fffaf0;
+  --sd-hero-art-panel: #fffaf0;
+
+  /* Landing footer — only intentional dark band on marketing pages */
+  --sd-footer: #121a19;
+  --sd-footer-text: #fff8ef;
+  --sd-footer-muted: #9aaba8;
+
+  --sd-radius-sm: 8px;
+  --sd-radius-md: 12px;
+  --sd-radius-lg: 16px;
+  --sd-radius-xl: 24px;
+  --sd-radius-full: 9999px;
+}
+
+/* Warm dark (cream undertone) — not cool teal-black */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --sd-background: #12100e;
+    --sd-surface: #1c1916;
+    --sd-surface-card: #252119;
+    --sd-surface-strong: #2f2a22;
+    --sd-surface-raised: #2a261f;
+    --sd-border: #3f3930;
+    --sd-text-primary: #fff8ef;
+    --sd-text-secondary: #d2cbc0;
+    --sd-text-muted: #a3988c;
+    --sd-text-disabled: #6f675c;
+    --sd-primary-50: #1c1916;
+    --sd-primary-100: #252119;
+    --sd-primary-500: #fff8ef;
+    --sd-primary-600: #f5efe3;
+    --sd-primary-700: #ebe4d6;
+    --sd-on-primary: #12100e;
+    --sd-brand-pink: #ff5a93;
+    --sd-brand-teal: #1a3a3a;
+    --sd-brand-lavender: #b49aff;
+    --sd-brand-peach: #ffb07a;
+    --sd-brand-ochre: #f5c44a;
+    --sd-brand-mint: #5eddb8;
+    --sd-brand-coral: #ff7a68;
+    --sd-hero-art-bg: #12100e;
+    --sd-hero-art-panel: #1c1916;
+    --sd-footer: #0a0908;
+    --sd-footer-text: #fff8ef;
+    --sd-footer-muted: #8a8278;
+  }
+}
+
+html.light {
+  --sd-primary-500: #0a0a0a;
+  --sd-primary-600: #1a1a1a;
+  --sd-primary-700: #000000;
+  --sd-on-primary: #ffffff;
+  --sd-background: #fffaf0;
+  --sd-surface: #f7f1e4;
+  --sd-surface-card: #ffffff;
+  --sd-surface-strong: #efe8d8;
+  --sd-surface-raised: #ffffff;
+  --sd-border: #e8e0d0;
+  --sd-text-primary: #0a0a0a;
+  --sd-text-secondary: #3a3a3a;
+  --sd-text-muted: #6a6a6a;
+  --sd-text-disabled: #9a9a9a;
+  --sd-primary-50: #faf5e8;
+  --sd-primary-100: #f5f0e0;
+  --sd-brand-pink: #ff3d7f;
+  --sd-brand-teal: #1a3a3a;
+  --sd-brand-lavender: #9b7ef5;
+  --sd-brand-peach: #ff9a5c;
+  --sd-brand-ochre: #f0b429;
+  --sd-brand-mint: #3ec9a7;
+  --sd-brand-coral: #ff5c48;
+  --sd-hero-art-bg: #fffaf0;
+  --sd-hero-art-panel: #fffaf0;
+  --sd-footer: #121a19;
+  --sd-footer-text: #fff8ef;
+  --sd-footer-muted: #9aaba8;
+}
+
+html.dark {
+  --sd-background: #12100e;
+  --sd-surface: #1c1916;
+  --sd-surface-card: #252119;
+  --sd-surface-strong: #2f2a22;
+  --sd-surface-raised: #2a261f;
+  --sd-border: #3f3930;
+  --sd-text-primary: #fff8ef;
+  --sd-text-secondary: #d2cbc0;
+  --sd-text-muted: #a3988c;
+  --sd-text-disabled: #6f675c;
+  --sd-primary-50: #1c1916;
+  --sd-primary-100: #252119;
+  --sd-primary-500: #fff8ef;
+  --sd-primary-600: #f5efe3;
+  --sd-primary-700: #ebe4d6;
+  --sd-on-primary: #12100e;
+  --sd-brand-pink: #ff5a93;
+  --sd-brand-teal: #1a3a3a;
+  --sd-brand-lavender: #b49aff;
+  --sd-brand-peach: #ffb07a;
+  --sd-brand-ochre: #f5c44a;
+  --sd-brand-mint: #5eddb8;
+  --sd-brand-coral: #ff7a68;
+  --sd-hero-art-bg: #12100e;
+  --sd-hero-art-panel: #1c1916;
+  --sd-footer: #0a0908;
+  --sd-footer-text: #fff8ef;
+  --sd-footer-muted: #8a8278;
+}

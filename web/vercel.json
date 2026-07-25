@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "installCommand": "cd .. && npm ci && npm ci --prefix web && npx prisma generate --schema=prisma/schema.prisma",
+  "buildCommand": "cd .. && npx prisma generate --schema=prisma/schema.prisma && cd web && npm run build"
+}

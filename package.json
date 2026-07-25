@@ -1,0 +1,40 @@
+{
+  "name": "sangamdrive",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "SangamDrive — unify multiple Google Drive accounts into one dashboard",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/iaryasharma/SangamDrive.git"
+  },
+  "bugs": {
+    "url": "https://github.com/iaryasharma/SangamDrive/issues"
+  },
+  "homepage": "https://github.com/iaryasharma/SangamDrive#readme",
+  "scripts": {
+    "dev:web": "npm --prefix web run dev",
+    "dev:upload": "npm --prefix upload-service run dev",
+    "build:web": "npm --prefix web run build",
+    "build:upload": "npm --prefix upload-service run build",
+    "prisma:generate": "prisma generate --schema=prisma/schema.prisma",
+    "prisma:migrate": "prisma migrate dev --schema=prisma/schema.prisma",
+    "prisma:studio": "prisma studio --schema=prisma/schema.prisma",
+    "prisma:seed": "tsx prisma/seed.ts",
+    "seed:perf-files": "tsx scripts/seed-perf-files.ts",
+    "test": "tsx --test scripts/crypto-roundtrip.test.ts scripts/tests/*.test.ts",
+    "test:crypto": "tsx --test scripts/crypto-roundtrip.test.ts",
+    "test:api-smoke": "tsx --test scripts/tests/api-auth.smoke.test.ts",
+    "test:e2e": "npm --prefix web run test:e2e"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
+  "devDependencies": {
+    "prisma": "^6.19.0",
+    "tsx": "^4.23.1"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.0"
+  }
+}
